@@ -1,0 +1,15 @@
+# Dépendances
+node_modules/
+
+# Sortie de packaging (installeur, build electron-builder)
+release/
+dist/
+build-output/
+out/
+
+# Logs et divers
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.env

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'" />
+    <title>Caisse Épicerie</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="light">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">GZ</span>
+        <span data-i18n="app.title">Caisse Épicerie</span>
+      </div>
+      <nav class="tabs">
+        <button class="tab is-active" data-view="caisse" data-i18n="nav.caisse">Caisse</button>
+        <button class="tab" data-view="catalogue" data-i18n="nav.catalogue">Catalogue</button>
+        <button class="tab" data-view="ventes" data-i18n="nav.ventes">Ventes</button>
+        <button class="tab" data-view="parametres" data-i18n="nav.parametres">Réglages</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============ CAISSE ============ -->
+      <section id="view-caisse" class="view is-active">
+        <div class="caisse-grid">
+          <div class="caisse-left">
+            <input id="caisse-input" class="big-input" type="text"
+                   data-i18n-attr="placeholder:caisse.add_placeholder"
+                   placeholder="Code-barres ou nom du produit, puis Entrée" autofocus />
+            <div id="caisse-hint" class="hint"></div>
+            <div id="panier-lignes" class="lignes"></div>
+            <p id="panier-empty" class="empty" data-i18n="caisse.empty">Aucun article.</p>
+          </div>
+
+          <aside class="caisse-right">
+            <div class="total-bloc">
+              <span class="total-label" data-i18n="caisse.total">Total</span>
+              <span id="total-montant" class="total-montant">0,00 €</span>
+            </div>
+
+            <label class="field">
+              <span data-i18n="caisse.payment">Paiement</span>
+              <select id="paiement">
+                <option value="cash" data-i18n="caisse.pay_cash">Espèces</option>
+                <option value="card" data-i18n="caisse.pay_card">Carte</option>
+                <option value="other" data-i18n="caisse.pay_other">Autre</option>
+              </select>
+            </label>
+
+            <button id="btn-valider" class="btn btn-primary btn-block" disabled data-i18n="caisse.validate">
+              Valider la vente
+            </button>
+            <button id="btn-vider" class="btn btn-ghost btn-block" disabled data-i18n="caisse.clear">Vider</button>
+            <div id="caisse-message" class="message"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ CATALOGUE ============ -->
+      <section id="view-catalogue" class="view">
+        <div class="toolbar">
+          <input id="cat-search" type="search" data-i18n-attr="placeholder:catalogue.search_placeholder"
+                 placeholder="Rechercher" />
+          <button id="btn-ajouter" class="btn btn-primary" data-i18n="catalogue.add">Ajouter un produit</button>
+        </div>
+
+        <div id="cat-form" class="card form-card" hidden></div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="catalogue.col_name">Produit</th>
+              <th data-i18n="catalogue.col_barcode">Code-barres</th>
+              <th data-i18n="catalogue.col_price">Prix</th>
+              <th data-i18n="catalogue.col_source">Origine</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cat-rows"></tbody>
+        </table>
+        <p id="cat-empty" class="empty" data-i18n="catalogue.empty"></p>
+      </section>
+
+      <!-- ============ VENTES ============ -->
+      <section id="view-ventes" class="view">
+        <div class="toolbar">
+          <label class="field-inline">
+            <span data-i18n="ventes.filter_day">Jour</span>
+            <input id="ventes-date" type="date" />
+          </label>
+          <button id="ventes-all" class="btn btn-ghost" data-i18n="ventes.all_days">Toutes les ventes</button>
+          <button id="btn-export-csv" class="btn btn-primary" data-i18n="ventes.export_csv">Exporter en CSV</button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="ventes.col_ticket">Ticket</th>
+              <th data-i18n="ventes.col_date">Date</th>
+              <th data-i18n="ventes.col_items">Articles</th>
+              <th data-i18n="ventes.col_total">Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="ventes-rows"></tbody>
+        </table>
+        <p id="ventes-empty" class="empty" data-i18n="ventes.empty"></p>
+      </section>
+
+      <!-- ============ RÉGLAGES ============ -->
+      <section id="view-parametres" class="view">
+        <div class="card settings-card">
+          <label class="field">
+            <span data-i18n="params.language">Langue</span>
+            <select id="set-langue">
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="params.theme">Affichage</span>
+            <select id="set-theme">
+              <option value="light" data-i18n="params.theme_light">Clair</option>
+              <option value="dark" data-i18n="params.theme_dark">Sombre</option>
+            </select>
+          </label>
+          <div id="params-message" class="message"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
